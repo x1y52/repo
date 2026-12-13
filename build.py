@@ -6,6 +6,8 @@ name = os.environ['REPO_NAME'].strip()
 assert name and len(name.splitlines()) == 1
 out = Path('_site')
 (out / 'debs').mkdir(parents=True)
+from depictions import depict, listing
+catalog = []
 records = []
 arches = {'iphoneos-arm', 'iphoneos-arm64', 'iphoneos-arm64e'}
 files = list(Path('.').glob('*.deb')) + list(Path('debs').glob('*.deb'))
@@ -23,6 +25,7 @@ for p in sorted(files):
     dst = 'debs/' + sha + '.deb'
     if (out / dst).exists():
         continue
+    control = depict(p, control, sha, out, catalog)
     shutil.copyfile(p, out / dst)
     records.append(f'{control}\nFilename: {dst}\nSize: {len(data)}\nMD5sum: {hashlib.md5(data).hexdigest()}\nSHA256: {sha}\n\n')
 
@@ -43,5 +46,5 @@ for icon in ['CydiaIcon.png', 'CydiaIcon@2x.png', 'CydiaIcon@3x.png']:
         shutil.copyfile(icon, out / icon)
 title = html.escape(name)
 page = Path('home.html').read_text().replace('{{name}}', title).replace('{{count}}', str(len(records)))
-(out / 'index.html').write_text(page)
+(out / 'index.html').write_text(page.replace('{{catalog}}', listing(catalog)))
 print('Published package records:', len(records))

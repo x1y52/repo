@@ -16,6 +16,7 @@ main{position:relative}
 @keyframes ebb{from{transform:rotate(180deg) translate(12%,-8%) skewY(4deg)}to{transform:rotate(180deg) translate(-13%,7%) skewY(-4deg)}}
 @keyframes glint{from{opacity:.24}to{opacity:.95}}
 @media(prefers-reduced-motion:reduce){.sky *{animation:none!important}}
+.catalog{text-align:left;margin-top:32px;padding:16px;border-radius:22px;background:#091930da;border:1px solid #ffffff21}.catalog h2{font-size:19px;margin:0 0 8px}.catalog a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;background:none;color:#fff;overflow-wrap:anywhere;border-radius:0;border-top:1px solid #b6d9ff30}.catalog a span+span{color:#71f3d7;font-size:26px}.catalog small{font-weight:400;color:#bdd3ea}
 </style></head><body>
 <div class="sky" aria-hidden="true">
 <i></i><i class="low"></i><b></b><b></b></div>
@@ -26,6 +27,7 @@ main{position:relative}
 <button id="copy" aria-live="polite">复制源地址</button>
 <code id="address">https://x1y52.github.io/repo/</code>
 <small>若未自动打开，请在 Sileo 的「软件源」中<br>轻点右上角的「+」，粘贴上方地址。</small>
+{{catalog}}
 </main><script>
 const url=new URL('./',location.href).href;
 document.querySelector('#address').textContent=url;
