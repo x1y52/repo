@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{name}} · Sileo 软件源</title><link rel="icon" href="CydiaIcon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 60% 0%,#174877,transparent 65%),#08172e;color:#f6faff;font:16px system-ui;text-align:center}main{width:min(90vw,385px);padding:42px 4px}img{border-radius:26%;box-shadow:0 14px 40px #020e2455;border:1px solid #ffffff29}h1{font-size:36px;letter-spacing:-1px;margin:22px 0 8px}p{color:#c1d1ea;margin:0 0 36px;font-size:15px}a,button{display:block;border-radius:16px;text-decoration:none;color:#092542;background:#71f3d7;width:100%;font:600 17px/24px system-ui;border:0;padding:15px;cursor:pointer}button{background:#ffffff0f;border:1px solid #ffffff30;color:#eef6ff;margin-top:12px}code{display:block;margin:22px 0 12px;font:14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}small{color:#a8bad6;line-height:1.7}a:active,button:active{opacity:.75}
+</style></head><body><main>
+<img src="CydiaIcon.png" width="106" height="106" alt="">
+<h1>{{name}} 软件源</h1><p>Sileo · {{count}} 个软件包版本</p>
+<a id="add" href="sileo://source/https://x1y52.github.io/repo/">添加到 Sileo</a>
+<button id="copy" aria-live="polite">复制源地址</button>
+<code id="address">https://x1y52.github.io/repo/</code>
+<small>若未自动打开，请在 Sileo 的「软件源」中<br>轻点右上角的「+」，粘贴上方地址。</small>
+</main><script>
+const url=new URL('./',location.href).href;
+document.querySelector('#address').textContent=url;
+document.querySelector('#add').href='sileo://source/'+url;
+document.querySelector('#copy').onclick=async function(){try{await navigator.clipboard.writeText(url);this.textContent='已复制 ✓'}catch{this.textContent='请长按下方地址复制'}};
+</script></body></html>
