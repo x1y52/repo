@@ -83,11 +83,14 @@ def depict(p, control, sha, out, catalog):
                 if re.fullmatch(r'[\w.+-]+', x) and not x.startswith('.')))
     if not keys:
         raise ValueError('Invalid package ID: '+ident)
+    custom_name = content(Path('descriptions', ident + '.name.txt')) if ident in keys else ''
+    if custom_name:
+        name = ' '.join(custom_name.split())
+        control = re.sub(r'(?im)^Name:[^\n]*(?:\n[ \t][^\n]*)*\n?', '', control).strip()
+        control += '\nName: ' + name
     md = next((t for key in keys if (t := content(Path('descriptions',key+'.md')))), '')
-    system = '未注明'
     match = re.search(r'(?im)^(?:兼容系统|支持系统|iOS)[:：][ \t]*(.+)$',md)
     if match:
-        system = match[1].strip()
         md = (md[:match.start()]+md[match.end():]).strip()
     body, _, changes = re.split(r'(?m)^##\s*(更新日志|更新记录|Changelog)[ \t]*$', md, maxsplit=1, flags=re.I) if re.search(r'(?im)^##\s*(更新日志|更新记录|Changelog)[ \t]*$',md) else (md,'','')
     summary = content(Path('descriptions', ident + '.summary.txt')) if ident in keys else ''
@@ -98,12 +101,10 @@ def depict(p, control, sha, out, catalog):
     body = body.strip() or f.get('description') or '暂无详细介绍。'
     changes = changes.strip() or next((t for k in keys if (t := content(Path('changelogs',k+'.md')))), '')
     banner, shots = media(keys, out)
-    author = (f.get('author') or f.get('maintainer') or '未注明').split('<')[0].strip() or '未注明'
     size = p.stat().st_size
     date = updated(p)
-    rows = [('版本', version),('作者', author),('兼容系统',system),('架构',arch),
-            ('大小',f'{size/1048576:.2f} MB' if size>=1048576 else f'{size/1024:.1f} KB'),
-            ('更新日期',date),('包标识',ident)]
+    rows = [('版本', version),
+            ('大小',f'{size/1048576:.2f} MB' if size>=1048576 else f'{size/1024:.1f} KB')]
     views = []
     if shots:
         views.append(view('Screenshots',itemSize='{156, 338}',itemCornerRadius=13,
@@ -122,7 +123,7 @@ def depict(p, control, sha, out, catalog):
     folder.mkdir(parents=True,exist_ok=True)
     (folder/'sileo.json').write_text(payload)
     gallery = ''.join(f'<a href="{url}"><img alt="截图 {n}" src="{url}"></a>' for n,url in enumerate(shots,1))
-    page = TEMPLATE.substitute(name=esc(name),version=esc(version),author=esc(author),
+    page = TEMPLATE.substitute(name=esc(name),
         banner=f'<img class="banner" src="{banner}" alt="">' if banner else '',
         gallery=f'<section class="photos" aria-label="插件截图">{gallery}</section>' if shots else '',
         body=markup(body),rows=''.join(f'<div><dt>{k}</dt><dd>{esc(v)}</dd></div>' for k,v in rows),
@@ -136,5 +137,5 @@ def depict(p, control, sha, out, catalog):
 def listing(catalog):
     links = []
     for date,name,version,arch,base,ident in sorted(catalog, reverse=True):
-        links.append(f'<a href="{base}/index.html"><span>{esc(name)}<br><small>{esc(version)} · {esc(arch)}</small></span><span aria-hidden="true">›</span></a>')
+        links.append(f'<a href="{base}/index.html"><span>{esc(name)}<br><small>{esc(version)}</small></span><span aria-hidden="true">›</span></a>')
     return '<section class="catalog"><h2>插件列表</h2>'+(''.join(links) or '<small>暂未发布插件</small>')+'</section>'
