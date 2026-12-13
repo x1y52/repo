@@ -4,7 +4,22 @@
 <title>{{name}}</title><link rel="icon" href="CydiaIcon.png">
 <style>
 *{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 60% 0%,#174877,transparent 65%),#08172e;color:#f6faff;font:16px system-ui;text-align:center}main{width:min(90vw,385px);padding:42px 4px}img{border-radius:26%;box-shadow:0 14px 40px #020e2455;border:1px solid #ffffff29}h1{font-size:36px;letter-spacing:-1px;margin:22px 0 8px}p{color:#c1d1ea;margin:0 0 36px;font-size:15px}a,button{display:block;border-radius:16px;text-decoration:none;color:#092542;background:#71f3d7;width:100%;font:600 17px/24px system-ui;border:0;padding:15px;cursor:pointer}button{background:#ffffff0f;border:1px solid #ffffff30;color:#eef6ff;margin-top:12px}code{display:block;margin:22px 0 12px;font:14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}small{color:#a8bad6;line-height:1.7}a:active,button:active{opacity:.75}
-</style></head><body><main>
+body{background:#050e20}
+main{position:relative}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 66% 2%,#1a437a,transparent 56%),linear-gradient(#081a37,#061328 65%,#0d2246)}
+.sky i{background:radial-gradient(ellipse 72% 75% at 8% 0%,transparent 40%,#32fbc438 79%,#78fff080 87%,#56f3ff2b 89%,transparent 100%),radial-gradient(ellipse 81% 70% at 89% 0%,transparent 26%,#578cff8a 74%,#6cbcff94 82%,#447cff40 84%,transparent 100%);position:absolute;width:160%;height:47%;left:-30%;top:-6%;animation:flow 10s ease-in-out -3s infinite alternate}
+.sky .low{top:auto;bottom:-13%;transform:rotate(180deg);height:41%;opacity:.66;animation:ebb 13s ease-in-out -8s infinite alternate}
+.sky b{background-image:radial-gradient(1.3px 1.3px at 31% 21%,#e3ffff,transparent),radial-gradient(1px 1px at 63% 72%,#cfdaff,transparent),radial-gradient(1.6px 1.6px at 93% 54%,#adfaff,transparent),radial-gradient(1px 1px at 37% 39%,white,transparent);background-size:103px 149px,89px 113px,181px 187px,157px 79px;position:absolute;inset:0;width:100%;height:100%;animation:glint 4s ease-in-out infinite alternate;opacity:.65}
+.sky b:last-child{transform:rotate(180deg);background-position:37px 21px;animation-delay:-4s;animation-duration:5s}
+.sky:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 230px 265px at 50% 56%,#06112ced,transparent)}
+@keyframes flow{from{transform:translate(-10%,3%) skewY(-6deg)}to{transform:translate(12%,-4%) skewY(5deg) scaleY(1.15)}}
+@keyframes ebb{from{transform:rotate(180deg) translate(12%,-8%) skewY(4deg)}to{transform:rotate(180deg) translate(-13%,7%) skewY(-4deg)}}
+@keyframes glint{from{opacity:.24}to{opacity:.95}}
+@media(prefers-reduced-motion:reduce){.sky *{animation:none!important}}
+</style></head><body>
+<div class="sky" aria-hidden="true">
+<i></i><i class="low"></i><b></b><b></b></div>
+<main>
 <img src="CydiaIcon.png" width="106" height="106" alt="">
 <h1>{{name}}</h1><p>Sileo · {{count}} 个软件包版本</p>
 <a id="add" href="sileo://source/https://x1y52.github.io/repo/">添加到 Sileo</a>
