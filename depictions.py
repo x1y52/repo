@@ -90,6 +90,11 @@ def depict(p, control, sha, out, catalog):
         system = match[1].strip()
         md = (md[:match.start()]+md[match.end():]).strip()
     body, _, changes = re.split(r'(?m)^##\s*(更新日志|更新记录|Changelog)[ \t]*$', md, maxsplit=1, flags=re.I) if re.search(r'(?im)^##\s*(更新日志|更新记录|Changelog)[ \t]*$',md) else (md,'','')
+    summary = content(Path('descriptions', ident + '.summary.txt')) if ident in keys else ''
+    if summary:
+        summary = ' '.join(summary.split())
+        control = re.sub(r'(?im)^Description:[^\n]*(?:\n[ \t][^\n]*)*\n?', '', control).strip()
+        control += '\nDescription: ' + summary
     body = body.strip() or f.get('description') or '暂无详细介绍。'
     changes = changes.strip() or next((t for k in keys if (t := content(Path('changelogs',k+'.md')))), '')
     banner, shots = media(keys, out)
