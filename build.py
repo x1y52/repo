@@ -48,6 +48,7 @@ for icon in ['CydiaIcon.png', 'CydiaIcon@2x.png', 'CydiaIcon@3x.png']:
 title = html.escape(name)
 page = Path('home.html').read_text().replace('{{name}}', title).replace('{{count}}', str(len(records)))
 (out / 'index.html').write_text(page)
+shutil.copytree('ocean', out / 'ocean')
 shutil.copytree('admin', out / 'admin')
 head = subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip()
 (out / 'admin/catalog.json').write_text(json.dumps(dict(head=head, items=catalog), ensure_ascii=False))

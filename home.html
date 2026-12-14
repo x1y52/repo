@@ -4,21 +4,32 @@
 <title>{{name}}</title><link rel="icon" href="CydiaIcon.png">
 <style>
 *{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 60% 0%,#174877,transparent 65%),#08172e;color:#f6faff;font:16px system-ui;text-align:center}main{width:min(90vw,385px);padding:42px 4px}img{border-radius:26%;box-shadow:0 14px 40px #020e2455;border:1px solid #ffffff29}h1{font-size:36px;letter-spacing:-1px;margin:22px 0 8px}p{color:#c1d1ea;margin:0 0 36px;font-size:15px}a,button{display:block;border-radius:16px;text-decoration:none;color:#092542;background:#71f3d7;width:100%;font:600 17px/24px system-ui;border:0;padding:15px;cursor:pointer}button{background:#ffffff0f;border:1px solid #ffffff30;color:#eef6ff;margin-top:12px}code{display:block;margin:22px 0 12px;font:14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}small{color:#a8bad6;line-height:1.7}a:active,button:active{opacity:.75}
-body{background:#050e20}
-main{position:relative}
-.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 66% 2%,#1a437a,transparent 56%),linear-gradient(#081a37,#061328 65%,#0d2246)}
-.sky i{background:radial-gradient(ellipse 72% 75% at 8% 0%,transparent 40%,#32fbc438 79%,#78fff080 87%,#56f3ff2b 89%,transparent 100%),radial-gradient(ellipse 81% 70% at 89% 0%,transparent 26%,#578cff8a 74%,#6cbcff94 82%,#447cff40 84%,transparent 100%);position:absolute;width:160%;height:47%;left:-30%;top:-6%;animation:flow 10s ease-in-out -3s infinite alternate}
-.sky .low{top:auto;bottom:-13%;transform:rotate(180deg);height:41%;opacity:.66;animation:ebb 13s ease-in-out -8s infinite alternate}
-.sky b{background-image:radial-gradient(1.3px 1.3px at 31% 21%,#e3ffff,transparent),radial-gradient(1px 1px at 63% 72%,#cfdaff,transparent),radial-gradient(1.6px 1.6px at 93% 54%,#adfaff,transparent),radial-gradient(1px 1px at 37% 39%,white,transparent);background-size:103px 149px,89px 113px,181px 187px,157px 79px;position:absolute;inset:0;width:100%;height:100%;animation:glint 4s ease-in-out infinite alternate;opacity:.65}
-.sky b:last-child{transform:rotate(180deg);background-position:37px 21px;animation-delay:-4s;animation-duration:5s}
-.sky:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 230px 265px at 50% 56%,#06112ced,transparent)}
-@keyframes flow{from{transform:translate(-10%,3%) skewY(-6deg)}to{transform:translate(12%,-4%) skewY(5deg) scaleY(1.15)}}
-@keyframes ebb{from{transform:rotate(180deg) translate(12%,-8%) skewY(4deg)}to{transform:rotate(180deg) translate(-13%,7%) skewY(-4deg)}}
-@keyframes glint{from{opacity:.24}to{opacity:.95}}
-@media(prefers-reduced-motion:reduce){.sky *{animation:none!important}}
+body{background:#020c20}
+a,button{text-shadow:none}
+main{position:relative;text-shadow:0 1px 8px #021029}
+small{color:#c4d7ee}button{background:#18345191}
+.ocean{position:fixed;inset:0;overflow:hidden;pointer-events:none;isolation:isolate;background:#021228 url(ocean/water.webp) 50% 0/100% 100% no-repeat}
+.ocean:before{content:'';position:absolute;inset:0 0 40%;background:radial-gradient(ellipse at 61% 0%,#4bf5ff44,transparent 63%);animation:light 8s ease-in-out infinite alternate}
+.ocean:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 235px 310px at 50% 54%,#020f26cf 10%,#0210298a 56%,transparent)}
+.ocean i{position:absolute;aspect-ratio:300/490;mix-blend-mode:screen;transform-origin:50% 24%;animation:swim var(--t) ease-in-out var(--d) infinite alternate}
+.ocean i:before{content:'';position:absolute;inset:0;background:url(ocean/aqua.webp) center/contain no-repeat;transform-origin:50% 25%;animation:pulse 4.6s ease-in-out var(--d) infinite}
+.ocean .violet:before{background-image:url(ocean/iris.webp);animation-duration:5.7s}
+.near{width:min(44vw,36vh);left:0%;top:7%;--a:-19deg;--t:12s;--d:-6s}
+.far{width:min(23vw,18vh);right:9%;top:18%;--a:21deg;--t:16s;--d:-2s;opacity:.74}
+.deep{width:min(49vw,42vh);right:-5%;top:82%;--a:-26deg;--t:14s;--d:-10s}
+.small{width:min(22vw,18vh);left:2%;top:76%;--a:14deg;--t:9s;--d:-4s;opacity:.78}
+.tiny{width:min(12vw,11vh);left:30%;top:89%;--a:25deg;--t:11s;--d:-1s;opacity:.48}
+.ocean b{position:absolute;inset:-10%;background:radial-gradient(circle,#b5fffbdd .6px,transparent 2px) 0 0/153px 211px,radial-gradient(circle,#94ceff99 .8px,transparent 2.3px) 0 0/237px 131px;animation:drift 19s linear infinite}
+.ocean b+b{animation-delay:-11s;animation-duration:28s;background-position:83px 112px,22px 53px}
+@keyframes drift{0%,100%{opacity:0}40%,60%{opacity:.9}to{transform:translate(4vw,-19vh)}}
+@keyframes light{from{opacity:.2;transform:translateX(-10%)}to{transform:translateX(12%);opacity:.94}}
+@keyframes swim{from{transform:translate(-7%,7%) rotate(var(--a))}to{transform:translate(6%,-13%) rotate(calc(var(--a) + 13deg))}}
+@keyframes pulse{0%,100%{transform:scale(1,.98) skewX(-2deg)}38%{transform:translateY(-3%) scale(.88,1.04) skewX(2deg)}74%{transform:translateY(-1%) scale(1.02,.97)}}
+@media(min-aspect-ratio:1/1){.near{left:9%;top:16%;width:min(34vw,53vh)}.deep{right:7%;top:57%;width:min(32vw,46vh)}.small{left:21%}.far{right:18%}.tiny{top:65%;left:5%}}
+@media(prefers-reduced-motion:reduce){.ocean:before,.ocean *,.ocean i:before{animation:none}.ocean i{transform:rotate(var(--a))}}
 </style></head><body>
-<div class="sky" aria-hidden="true">
-<i></i><i class="low"></i><b></b><b></b></div>
+<div class="ocean" aria-hidden="true">
+<i class="near"></i><i class="far violet"></i><i class="deep violet"></i><i class="small"></i><i class="tiny"></i><b></b><b></b></div>
 <main>
 <img src="CydiaIcon.png" width="106" height="106" alt="">
 <h1>{{name}}</h1><p>Sileo · {{count}} 个软件包版本</p>
