@@ -43,16 +43,18 @@ def media(keys, out):
         if images:
             break
     banner, shots = '', []
+    paths = {}
     for label, p in sorted(images, key=lambda x: (int(x[0]) if x[0].isdigit() else 999999, x[0])):
         data = p.read_bytes()
         rel = 'media/' + hashlib.sha256(data).hexdigest()[:24] + p.suffix.lower()
         (out / 'media').mkdir(exist_ok=True)
         (out / rel).write_bytes(data)
+        paths[BASE + rel] = str(p)
         if label == 'banner':
             banner = BASE + rel
         else:
             shots.append(BASE + rel)
-    return banner, shots
+    return banner, shots, paths
 
 
 def markup(text):
@@ -100,7 +102,7 @@ def depict(p, control, sha, out, catalog):
         control += '\nDescription: ' + summary
     body = body.strip() or f.get('description') or '暂无详细介绍。'
     changes = changes.strip() or next((t for k in keys if (t := content(Path('changelogs',k+'.md')))), '')
-    banner, shots = media(keys, out)
+    banner, shots, paths = media(keys, out)
     size = p.stat().st_size
     date = updated(p)
     rows = [('版本', version),
@@ -129,7 +131,10 @@ def depict(p, control, sha, out, catalog):
         body=markup(body),rows=''.join(f'<div><dt>{k}</dt><dd>{esc(v)}</dd></div>' for k,v in rows),
         changes='<h2>更新日志</h2>'+markup(changes) if changes else '')
     (folder/'index.html').write_text(page)
-    catalog.append((date,name,version,arch,base,ident))
+    catalog.append(dict(id=ident, name=name, version=version, arch=arch, size=size, path=str(p),
+        summary=(summary or f.get('description','')).split('\n')[0], body=body, changes=changes,
+        shots=[dict(url=u, path=paths[u]) for u in shots],
+        banner=dict(url=banner, path=paths[banner]) if banner else None))
     control = re.sub(r'(?im)^(?:SileoDepiction|Depiction):[^\n]*(?:\n[ \t][^\n]*)*\n?', '', control).strip()
     return f'{control}\nSileoDepiction: {BASE}{base}/sileo.json\nDepiction: {BASE}{base}/index.html'
 

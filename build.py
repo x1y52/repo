@@ -6,7 +6,8 @@ name = os.environ['REPO_NAME'].strip()
 assert name and len(name.splitlines()) == 1
 out = Path('_site')
 (out / 'debs').mkdir(parents=True)
-from depictions import depict, listing
+from depictions import depict
+import json
 catalog = []
 records = []
 arches = {'iphoneos-arm', 'iphoneos-arm64', 'iphoneos-arm64e'}
@@ -46,5 +47,8 @@ for icon in ['CydiaIcon.png', 'CydiaIcon@2x.png', 'CydiaIcon@3x.png']:
         shutil.copyfile(icon, out / icon)
 title = html.escape(name)
 page = Path('home.html').read_text().replace('{{name}}', title).replace('{{count}}', str(len(records)))
-(out / 'index.html').write_text(page.replace('{{catalog}}', listing(catalog)))
+(out / 'index.html').write_text(page)
+shutil.copytree('admin', out / 'admin')
+head = subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip()
+(out / 'admin/catalog.json').write_text(json.dumps(dict(head=head, items=catalog), ensure_ascii=False))
 print('Published package records:', len(records))

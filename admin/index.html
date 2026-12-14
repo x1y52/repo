@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Yu. 管理中心</title><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="../CydiaIcon.png"><link rel="icon" href="../CydiaIcon.png"><link rel="stylesheet" href="ui.css">
+<script src="deb.js" defer></script><script src="app.js" defer></script></head>
+<body><main>
+<header><img width="39" height="39" src="../CydiaIcon.png" alt=""><strong>Yu.</strong><span class="line"></span><span>管理中心</span><button id="connect">连接 GitHub</button></header>
+<section id="home">
+<h1>插件管理</h1>
+<button id="pick" disabled class="cover"><svg width="42" height="42" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v4q0 3 3 3h10q3 0 3-3v-4"/></svg><b>选择 .deb 安装包</b><span>发布新插件或添加新版本</span></button>
+<input type="file" id="deb" hidden>
+<p id="status" role="status">正在读取软件源…</p>
+<div class="bar"><h2>已发布 <small id="count"></small></h2><button id="refresh">刷新</button></div>
+<input type="search" id="filter" placeholder="搜索名称或包标识" hidden>
+<div class="panel" id="items"></div>
+<footer><a href="https://github.com/x1y52/repo/actions" target="_blank" rel="noopener">部署记录 ↗</a><span>·</span><a href="../" target="_blank" rel="noopener">软件源首页 ↗</a></footer>
+</section>
+<section hidden id="edit">
+<div class="bar"><button id="back">‹ 返回列表</button><button id="preview">预览详情</button></div>
+<h1 id="heading"></h1><div id="meta" class="panel"></div>
+<h2>展示内容</h2><div class="panel fields">
+<label>显示名称<input id="name" maxlength="160" placeholder="插件名称"></label>
+<label>一句话简介<input id="summary" maxlength="500" placeholder="显示在 Sileo 列表"></label>
+<label>详细描述<textarea id="body" rows="5" maxlength="40000" placeholder="留空使用简介，支持 Markdown"></textarea></label>
+<label>更新日志<textarea id="changes" rows="3" maxlength="20000" placeholder="选填，填写本次更新内容"></textarea></label></div>
+<h2>图片 <small>选填</small></h2>
+<div class="panel fields"><div class="bar">顶部横幅<button id="selectBanner">选择图片</button></div><div id="banner"></div>
+<div class="bar">插件截图<button id="selectShots">添加截图</button></div><div id="shots"></div></div>
+<input type="file" accept="image/*" id="bannerFile" hidden><input type="file" accept="image/*" id="shotFiles" multiple hidden>
+<p id="note">同一包标识下的所有版本共用展示内容和图片。上传新版本不会移除旧版本。</p>
+<button class="primary" id="review">预览并发布</button><button class="danger" id="remove">下架这个版本</button>
+</section>
+<dialog id="auth"><div class="bar"><h2>连接 GitHub</h2><button data-close>关闭</button></div>
+<p>编辑和预览不需要授权。提交时，请使用仅授权给 <b>x1y52/repo</b> 的细粒度令牌。</p>
+<ol><li><a href="https://github.com/settings/personal-access-tokens/new?name=Yu%20Manager&amp;target_name=x1y52&amp;contents=write&amp;expires_in=7" rel="noopener" target="_blank">在 GitHub 创建令牌 ↗</a></li><li>选择 Only select repositories，勾选 repo。</li><li>Contents 设为 Read and write，其他权限保持默认。选择较短有效期。</li></ol>
+<label>细粒度令牌<input type="password" autocomplete="off" autocapitalize="none" spellcheck="false" id="key" placeholder="github_pat_…"></label>
+<p>只发往 GitHub API，不写入网站存储。刷新页面或断开后需重新连接。不要把令牌发给任何人。</p>
+<p role="alert" id="authMsg"></p><button class="primary" id="login">验证并连接</button></dialog>
+<dialog id="sheet"><div class="bar"><h2 id="title">详情预览</h2><button data-close>关闭</button></div><article id="sample"></article><p id="warning"></p><button id="send" class="primary">确认公开发布</button><p role="status" id="progress"></p><a hidden id="runs" target="_blank" rel="noopener" href="https://github.com/x1y52/repo/actions">查看部署记录 ↗</a></dialog>
+</main></body></html>
